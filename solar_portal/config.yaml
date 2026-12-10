@@ -1,6 +1,6 @@
-# Solario Home 0.7.67 hide single automations from the Automations page and show them again
+# Solario Home 0.8.0 opens from the Home Assistant panel without a code; Local is free
 name: Solario Home
-version: "0.7.67"
+version: "0.8.0"
 slug: solar_portal
 description: Solario Home – výroba, spotřeba, baterie a úspora vaší fotovoltaiky v Home Assistantu
 url: https://solario.cloud
@@ -71,6 +71,7 @@ schema:
   polling_interval: int(1000,60000)
   anonymous_usage_stats: bool
   paid_upgrades_enabled: bool?
+  solar_box: bool?
   entity_power_now: str?
   entity_energy_today: str?
   entity_battery_soc: str?

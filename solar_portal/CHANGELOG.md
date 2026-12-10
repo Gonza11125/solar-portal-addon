@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.8.0] - nevydáno
+
+- **Otevře se samo, bez kódu.** V panelu Home Assistantu se Solario přihlásí samo, protože Home Assistant už ví, kdo jste (panel otevírají jen správci). Nová instalace nemusí generovat kód, přihlašovat se ani vybírat typ instalace: přístupový a obnovovací kód se zobrazí jednou v uvítacím okně a jsou potřeba jen mimo Home Assistant (port 3000, Solario Cloud). Port 3000 dál bez kódu nepustí.
+- Instalace z obchodu doplňků je vždy vlastní Home Assistant. Solar Box se nastaví volbou `solar_box: true` před prvním spuštěním. Starší instalace bez zvoleného typu se zeptají jako dřív.
+- Když v otevřeném panelu vyprší přihlášení, Solario se přihlásí znovu samo; po Odhlásit ne.
+- Tlačítka „Časté dotazy“ vedou na dokumentaci doplňku, která má novou část Časté dotazy.
+- Nový popis doplňku v obchodě se snímky obrazovky, odkazy na zásady ochrany osobních údajů a licenční podmínky.
+- Než se spustí placení, jde 14 dní zdarma vyzkoušet Smart i Pro (dosud jen Pro). Po zkušební době se instalace vrátí na Local zdarma; tlačítko Rovnou zaplatit se do spuštění plateb neukazuje.
+- **Zdroje z panelu Energie.** Kdo má v Home Assistantu nastavený panel Energie, nemusí v Solariu nic vybírat: výrobu FVE, odběr ze sítě a přetok si Solario převezme přímo odtud. Ruční volba a zdroje, které už fungují, mají přednost, takže stávajícím instalacím se čísla nezmění. Umí formát Home Assistantu 2026.12 (každý tarif je samostatný zdroj sítě) i starší.
+- Dva tarifní registry (vysoký a nízký tarif) nebo dva střídače Solario z panelu Energie nepřebírá, aby neukazovalo jen polovinu energie; ty najde jako dosud.
+- Chybí-li výroba nebo síť, ukáže Stav systému radu, jak panel Energie nastavit.
+- **Vysoký a nízký tarif (VT/NT).** Registry VT a NT z panelu Energie Solario za odběr nepovažuje, protože každý je jen část. Celý elektroměr najde podle názvu (ověřeno ve skutečném Home Assistantu 2026.2, kde utility_meter neprozrazuje svůj zdroj).
+- **Lepší rozpoznání měničů bez panelu Energie:** GoodWe, SolaX, Huawei, Fronius, Growatt a Victron. Wallbox, baterie ani tepelné čerpadlo se za výrobu nebo síť nepovažují.
+- Okamžitý výkon domu se najde i pod názvem „House Consumption“ (GoodWe) a spotřeba domu i z celkového čítače („Total Load Consumption“).
+- **Ruční výběr senzoru radí:** u každé veličiny je napsáno, co hledat, a u každého senzoru, jestli jde o čítač energie, hodnotu za období, nebo okamžitý výkon.
+- Návod upozorňuje, že doplněk běží jen v Home Assistant OS a Supervised, ne v Home Assistant Container (Docker).
+- Na stránce platby jde zvolit roční předplatné za cenu 10 měsíců.
+- **Local je zatím zdarma**, včetně automatických aktualizací. Platí se jen Smart a Pro (osobní podpora, automatizace na míru, Solario Cloud). Kdo ze Smart nebo Pro přejde na Local, předplatné doběhne do konce zaplaceného období a dál má Local zdarma. Až bude Local zase placený, stačí jedna změna v kódu a všechny texty se přepnou samy.
+
 ## [0.7.67] - 2026-11-27
 
 - **Skrývání automatizací.** Každé pravidlo v Automatizacích má tlačítko Skrýt. Skrytá automatizace dál běží, jen zmizí z přehledu, třeba upozornění nebo stará zkušební automatizace.

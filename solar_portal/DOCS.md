@@ -2,6 +2,48 @@
 
 Solario Home je navržen tak, aby nová instalace fungovala bez ručního vypisování energetických entit. Vestavěný agent načte stavy z Home Assistantu a bezpečně vybere použitelné zdroje podle ID, názvu, jednotky, `device_class` a `state_class`. Ruční pole v konfiguraci add-onu jsou volitelné přepisy automatického výběru.
 
+## Požadavky
+
+> **Kde Solario Home běží:** jen v **Home Assistant OS** nebo **Supervised**, tedy tam, kde má Home Assistant v Nastavení položku Doplňky (Aplikace). V **Home Assistant Container** (Docker, Synology, Unraid) ani v **Core** doplňky instalovat nejdou, takže ani Solario. Kterou instalaci máte, zjistíte v **Nastavení → Systém → Opravy → ⋮ → Informace o systému**, řádek *Typ instalace*.
+
+## Časté dotazy
+
+### Solario nenašlo výrobu, spotřebu nebo síť
+
+Otevřete **Stav systému**. U údaje, který chybí nebo nesedí, dejte **Vybrat senzor** (nebo **Změnit senzor**) a vyberte správný ze seznamu; u každého senzoru je napsané, jestli jde o čítač, hodnotu za období, nebo okamžitý výkon. Pomůže i nastavit v Home Assistantu panel **Energie** (výrobu FVE, odběr a dodávku do sítě): Solario si z něj zdroje převezme samo do 10 minut.
+
+### Mám dva tarify, VT a NT
+
+Solario zkusí oba elektroměry najít podle názvu. Když se netrefí, vyberte ve Stavu systému správné čítače (označené „Čítač – jen roste“). Cenu za VT a NT nastavíte v **Ekonomika → Nastavit ceny elektřiny**.
+
+### Mám Home Assistant v Dockeru (Container) nebo Core
+
+Tam doplňky instalovat nejdou, takže ani Solario. Funguje jen v Home Assistant OS a Supervised.
+
+### U dnešních součtů je pomlčka
+
+Hned po instalaci může chvíli trvat, než Solario načte z historie Home Assistantu, kolik čítače ukazovaly na začátku dne. Pokud pomlčka zůstane i druhý den, podívejte se do Stavu systému, který senzor chybí.
+
+### Ztratil jsem přístupový kód
+
+V panelu Home Assistantu ho nepotřebujete, Solario vás přihlásí samo. Pro přístup odjinud použijte na přihlašovací stránce **Zapomněli jste kód?** a obnovovací kód. Pokud jste ztratili oba, napište nám na info@solario.cloud.
+
+### Kam odcházejí moje data
+
+V tarifu Local nikam: měření, nastavení a historie zůstávají v Home Assistantu. Podrobně to popisují [zásady ochrany osobních údajů](https://solario.cloud/web/zasady-ochrany-osobnich-udaju.html).
+
+### Kolik Solario stojí
+
+Tarif Local je zdarma, včetně aktualizací. Smart a Pro si můžete 14 dní vyzkoušet zdarma a bez karty; placení spouštíme později. Po zkušební době se Solario samo vrátí na Local a nic se neplatí.
+
+### Jak Solario odinstaluji
+
+**Nastavení → Doplňky → Solario Home → Odinstalovat.** Home Assistant smaže i data doplňku. Kopie záloh zůstanou ve složce `/share/solario/backups`, dokud je nesmažete.
+
+### Něco nefunguje
+
+Napište na info@solario.cloud, jaký máte střídač a co se děje. Pomůže i tlačítko **Poslat stav technikovi** ve Stavu systému.
+
 ## Jazyk rozhraní
 
 Solario Home podporuje češtinu i angličtinu. Přepnutí jazyka se vztahuje na hlavní obrazovky, diagnostiku, automatizace, profil, první spuštění, bezpečnostní/QR stavy, uživatelské chybové odpovědi i text předvyplněný do e-mailových odkazů. Produkční image se od verze 0.6.33 nesestaví, pokud automatický i18n audit najde uživatelský český text bez anglického pokrytí.
@@ -85,7 +127,7 @@ nečte uloženou historii, ale celkové čítače z Home Assistantu.
 
 Serverově vynucené funkce mají jeden zdroj pravdy v `localPlanPolicy.ts`:
 
-- **Local (`free`, 99 Kč měsíčně)**: detailní historie dnešního dne, záložka Den, úspora za posledních 7 dní, včerejšek na přehledu večer a ráno, aktuální Stav systému s ruční opravou senzoru a tlačítkem „Poslat stav technikovi“, pevné vestavěné alerty, katalog automatizací, 0 automatizací v ceně, osobní podpora a aktualizace. Stejné funkce má instalace bez předplatného, jen bez podpory a aktualizací.
+- **Local (`free`, teď zdarma)**: detailní historie dnešního dne, záložka Den, úspora za posledních 7 dní, včerejšek na přehledu večer a ráno, aktuální Stav systému s ruční opravou senzoru a tlačítkem „Poslat stav technikovi“, pevné vestavěné alerty, katalog automatizací, 0 automatizací v ceně, osobní podpora a aktualizace. Stejné funkce má instalace bez předplatného, jen bez podpory a aktualizací.
 - **Smart**: detail 30 dní, záložky Týden a Měsíc, osobní podpora, detailní ekonomika a návratnost z doložených 365 dní, karta „Zítra“ s předpovědí výroby, měsíční souhrn e-mailem, 30denní historie Stavu systému, editace vestavěných alertových hranic, Cloud/remote push, 1 automatizace v ceně.
 - **Pro**: detail 30 dní + hodinová historie 366 dní + denní historie 5 let, Rok a Vlastní období, dlouhodobá ekonomika, vlastní alerty, celý servisní report na stránce, 3 automatizace v ceně, editor zařízení, roční kalendář energie se srovnáním měsíců proti loňsku, export, PDF a webhooky.
 
@@ -95,7 +137,7 @@ Placené nastavení se při downgrade zachová na disku. Backend však vždy vyh
 
 ## Přechod na placený tarif
 
-Od 0.7.62 jsou předplatným všechny tři tarify: Local (99 Kč), Smart (249 Kč) a Pro (499 Kč) měsíčně. Placené
+Local je teď zdarma, včetně aktualizací; předplatné jsou Smart (249 Kč) a Pro (499 Kč) měsíčně, ročně za cenu 10 měsíců. Placené
 tarify se zapínají volbou `paid_upgrades_enabled`, nebo je zapne Solario Cloud pro všechny instalace najednou
 (`paidPlansLive`). Dokud nejsou zapnuté, má každá instalace Local i se službami Solario a aktualizacemi, Smart a Pro
 ukazují „Brzy k dispozici“ a nic se neplatí.
@@ -221,7 +263,7 @@ Ve Smart a Pro posílá doplněk kontrolu do Solario Cloud spolu s přehledem au
 
 ## Solario Solar Box vs vlastní Home Assistant
 
-Typ instalace se volí jednou po prvním přihlášení a potom je bezpečnostně uzamčen.
+Typ instalace se nastaví sám při prvním otevření z panelu Home Assistantu a potom je bezpečnostně uzamčen. Instalace z obchodu doplňků je vždy vlastní Home Assistant. Solar Box nastavuje Solario při přípravě zařízení volbou `solar_box: true` v konfiguraci doplňku, ještě před prvním otevřením. Starší instalace, které typ ještě nemají, se na něj zeptají jako dřív.
 
 - **vlastní Home Assistant**: uživatel může v rámci svého tarifu spravovat Solario automatizace a pracovat s podporovanými lokálními funkcemi,
 - **Solario Solar Box**: spravované automatizace jsou z uživatelského pohledu pouze ke čtení; změny provádí správce instalace.
@@ -271,7 +313,7 @@ Tělo POST požadavku obsahuje `{ event, configuredEvent, siteId, timestamp, sou
 
 ## Persistentní data a přístup
 
-Přístupový i obnovovací kód se při první registraci zobrazí jednou; registrační i obnovovací obrazovka umožní novou dvojici stáhnout do lokálního textového souboru. Pokud se ztratí oba kódy, není možné je vzdáleně „dohledat“ - obnova vyžaduje přímý servisní zásah v daném add-onu.
+V panelu Home Assistantu se Solario přihlásí samo: Ingress pouští jen správce Home Assistantu a nginx označí za důvěryhodné jen požadavky, které přišly přes Ingress. Přístupový a obnovovací kód vzniknou při prvním otevření z panelu a zobrazí se jednou, s možností stáhnout je do souboru. Potřebné jsou jen mimo Home Assistant (port 3000 v místní síti, Solario Cloud); port 3000 bez kódu nepustí. Pokud se ztratí oba kódy, není možné je vzdáleně „dohledat“ - obnova vyžaduje přímý servisní zásah v daném add-onu.
 
 Podrobná historie se ukládá atomicky do denních souborů `<live-data-store>.history/YYYY-MM-DD.json`. Hlavní `live-data-store.json` zůstává malý a nese živý stav a kompatibilní metadata. Starý monolitický formát se při upgradu migruje transakčně: nejdřív se vytvoří denní shardy a teprve potom se hlavní soubor zlehčí. Hodinové agregace se zapisují nejvýše po 10 minutách nebo na hranici hodiny, denní nejvýše po 30 minutách nebo na hranici dne; při plánovaném ukončení se persistentní telemetrie flushne.
 
