@@ -1,6 +1,14 @@
 # Changelog
 
-## [0.8.0] - nevydáno
+## [0.8.1] - nevydáno
+
+- Karta „Včera“ na přehledu a roční a vlastní období v Grafech zase načtou denní souhrny; dotaz bez zvolené lokality končil chybou.
+- Když Solario nenajde senzor výkonu sítě (například u některých měničů GoodWe), dlaždice Síť napíše „Senzor nenalezen“ místo nekonečného „Čeká na data“.
+- V okně Podpora je i odkaz na Časté dotazy.
+- Lišta s cookies se při prvním otevření už neukazuje: Solario používá jen nezbytné cookies a místní nastavení, na které souhlas není potřeba. Volba zůstává v Profilu.
+- Dnešní spotřeba domu se dopočítá z výroby, sítě a baterie, když ji měnič hlásí zjevně nižší (některé měniče počítají jen to, co dům odebral přes ně); taková hodnota je označená „≈“.
+
+## [0.8.0] - 2026-12-10
 
 - **Otevře se samo, bez kódu.** V panelu Home Assistantu se Solario přihlásí samo, protože Home Assistant už ví, kdo jste (panel otevírají jen správci). Nová instalace nemusí generovat kód, přihlašovat se ani vybírat typ instalace: přístupový a obnovovací kód se zobrazí jednou v uvítacím okně a jsou potřeba jen mimo Home Assistant (port 3000, Solario Cloud). Port 3000 dál bez kódu nepustí.
 - Instalace z obchodu doplňků je vždy vlastní Home Assistant. Solar Box se nastaví volbou `solar_box: true` před prvním spuštěním. Starší instalace bez zvoleného typu se zeptají jako dřív.

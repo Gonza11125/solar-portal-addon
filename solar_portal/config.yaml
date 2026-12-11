@@ -1,6 +1,6 @@
-# Solario Home 0.8.0 opens from the Home Assistant panel without a code; Local is free
+# Solario Home 0.8.1 small fixes after the 0.8.0 beta release
 name: Solario Home
-version: "0.8.0"
+version: "0.8.1"
 slug: solar_portal
 description: Solario Home – výroba, spotřeba, baterie a úspora vaší fotovoltaiky v Home Assistantu
 url: https://solario.cloud
