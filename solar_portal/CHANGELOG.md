@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.8.3] - 2026-12-23
+
+- Bezpečnostní aktualizace síťové knihovny axios (1.20 → 1.23) kvůli nahlášené zranitelnosti. Žádná změna chování pro uživatele.
+
 ## [0.8.2] - 2026-12-22
 
 - Při prvním otevření doplňku jednou vyskočí lišta s nabídkou vyzkoušet Solario Pro na 14 dní zdarma. Jde zavřít a víckrát se neukáže; komu už běží zkušební doba nebo placený tarif, tomu se nenabídne.
